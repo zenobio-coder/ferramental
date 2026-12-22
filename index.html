@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Serviços | Ferramentaria</title>
+<style>
+:root{--ink:#19344a;--blue:#236b94;--pink:#d63873;--bg:#f4f6f8;--line:#dce3e9;--muted:#627486;--white:#fff;--red:#a52b48;--green:#17644c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.stripe{background:linear-gradient(110deg,#19344a,#236b94);color:white;padding:12px max(24px,calc((100vw - 1440px)/2));font-weight:bold;letter-spacing:.11em;font-size:12px}
+main{max-width:1488px;margin:auto;padding:28px 24px 48px}.eyebrow{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:5px 0 8px}h2{font-size:23px}h3{font-size:17px}.muted,small{color:var(--muted)}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+button,select,.upload{font:inherit;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:10px 14px}
+button,.upload{cursor:pointer;font-weight:bold}button:hover,.upload:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #71b6dd;outline-offset:2px}
+.upload{background:var(--blue);color:white;border-color:var(--blue);display:inline-block}.upload input{position:absolute;width:1px;height:1px;opacity:0}
+nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}nav button{letter-spacing:.04em}nav button[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.panel,.kpi{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #19344a0a}
+.filters{padding:16px;display:grid;grid-template-columns:repeat(3,minmax(120px,1fr)) auto;gap:12px;align-items:end;margin-bottom:16px}
+label.field{display:grid;gap:5px;font-size:13px;font-weight:bold}select{width:100%;min-width:0;font-weight:normal}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.kpi{padding:18px 20px;border-top:4px solid var(--blue)}.kpi:nth-child(2){border-top-color:var(--pink)}.kpi:nth-child(3){border-top-color:#a45e19}.number{font-size:36px;font-weight:bold;line-height:1.25;display:block}.kpi small{display:block;margin-top:4px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}.chart-card{padding:18px;min-width:0}.chart-area{height:250px;position:relative;margin-top:12px}.fallback{display:grid;gap:9px;overflow:auto;max-height:250px}.bar-row{display:grid;grid-template-columns:minmax(75px,1fr) 2fr auto;align-items:center;gap:8px;font-size:12px}.track{background:var(--bg);height:12px;border-radius:5px;overflow:hidden}.fill{background:var(--blue);height:100%}
+.table-card{padding:18px;margin-bottom:16px}.table-wrap,.timeline-wrap{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:pre-line}th{background:#eaf2f7;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f5f9fc}
+.badge{display:inline-block;border-radius:20px;padding:3px 9px;background:#eaf2f7;font-size:12px;font-weight:bold;white-space:nowrap}.late{background:#fbe5eb;color:var(--red)}.done{background:#e1f3eb;color:var(--green)}.notice{padding:12px 15px;margin:12px 0;border-radius:9px;background:#fbe5eb;color:var(--red)}[hidden]{display:none!important}
+.timeline{position:relative;min-width:max-content;font-size:13px}.tl-row{display:flex;min-height:45px;border-bottom:1px solid var(--line)}.tl-label{position:sticky;left:0;z-index:2;width:245px;flex:none;background:white;border-right:1px solid var(--line);padding:8px 12px;overflow-wrap:anywhere}.tl-head .tl-label,.tl-head .tl-lane{background:#eaf2f7;font-weight:bold}.tl-lane{position:relative;flex:none;overflow:hidden;background-image:linear-gradient(to right,#dce3e9 1px,transparent 1px);background-size:var(--step) 100%}.month{position:absolute;top:0;height:100%;border-left:1px solid var(--line);padding:8px;white-space:nowrap;overflow:hidden}.bar{position:absolute;top:12px;height:20px;min-width:5px;background:var(--blue);border-radius:5px}.today{position:absolute;top:0;bottom:0;border-left:2px solid var(--pink);z-index:1}
+footer{font-size:12px;color:var(--muted);margin-top:18px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.kpi{padding:12px}.number{font-size:28px}}
+@media(max-width:520px){main{padding:18px 12px}.kpis{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.tl-label{width:150px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Navegação lateral dos filtros */
+main{display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px;align-items:start}
+.workspace{min-width:0}
+.filter-sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:16px}
+.filter-sidebar h2{font-size:19px;margin-bottom:3px}
+.filter-group{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin:15px 0 0;min-width:0}
+.filter-group legend{font-size:13px;font-weight:bold;padding:0 5px 0 0}
+.filter-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.filter-buttons button{font-size:12px;text-align:left;padding:7px 10px;border-radius:8px;font-weight:normal;overflow-wrap:anywhere}
+.filter-buttons button[aria-pressed=true]{background:#193f59;color:#fff;border-color:#193f59;font-weight:bold}
+#clear{width:100%;margin-top:16px;font-size:13px}
+.filter-toggle,.filter-close,.filter-backdrop{display:none}
+@media(max-width:850px){
+ main{display:block}
+ .filter-toggle{display:inline-block;margin-bottom:14px}
+ .filter-sidebar{display:none;position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);max-height:none;border-radius:0;z-index:10}
+ .filter-close{display:block;margin-bottom:12px}
+ .filter-open .filter-sidebar{display:block}
+ .filter-open .filter-backdrop{display:block;position:fixed;inset:0;background:#19344a66;border:0;border-radius:0;z-index:9}
+}
+</style>
+</head>
+<body>
+<div class="stripe">FERRAMENTARIA · GESTÃO DE SERVIÇOS DE MANUTENÇÃO</div>
+<main>
+<button class="filter-backdrop" id="backdrop" aria-label="Fechar filtros" tabindex="-1"></button>
+<aside class="panel filter-sidebar" id="sidebar" aria-label="Filtros globais">
+<button class="filter-close" id="closeFilters">Fechar filtros</button>
+<h2>Filtros</h2><p class="muted">Selecione uma opção por grupo.</p>
+<fieldset class="filter-group"><legend>Local</legend><select id="local" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-local"></div></fieldset>
+<fieldset class="filter-group"><legend>Situação de prazo</legend><select id="status" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-status"></div></fieldset>
+<fieldset class="filter-group"><legend>Mês previsto</legend><select id="month" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-month"></div></fieldset>
+<button id="clear">Limpar filtros</button></aside>
+<div class="workspace"><button class="filter-toggle" id="openFilters" aria-controls="sidebar" aria-expanded="false">☰ Filtros</button>
+<header class="intro"><div><div class="eyebrow">GESTÃO DE ATIVIDADES</div><h1>Gestão da ferramentaria</h1><p class="muted">Atividades, liberação de moldes e cronograma.</p></div>
+<label class="upload">Carregar Excel<input id="file" type="file" accept=".xlsx,.xls"></label></header>
+<div id="error" class="notice" role="alert" hidden></div>
+<nav aria-label="Visualizações" role="tablist">
+<button role="tab" data-tab="ATIVIDADES" aria-selected="true">ATIVIDADES</button>
+<button role="tab" data-tab="LIBERADOS" aria-selected="false">LIBERADOS</button>
+<button role="tab" data-tab="GANTT" aria-selected="false">GANTT</button>
+</nav>
+
+<section class="kpis" aria-label="Indicadores" aria-live="polite">
+<article class="kpi"><span>Total de atividades</span><strong class="number" id="total">—</strong><small>Linhas de ATIVIDADES</small></article>
+<article class="kpi"><span>Moldes em manutenção</span><strong class="number" id="maintenance">—</strong><small>Soma de TOTAL em LIBERADOS com status operacional EM MANUTENÇÃO</small></article>
+<article class="kpi"><span>Atividades em atraso</span><strong class="number" id="overdue">—</strong><small>Atividades não concluídas com fim anterior a hoje</small></article>
+</section>
+<section id="chartSection" class="charts" aria-label="Gráficos de atividades">
+<article class="panel chart-card"><h3>Atividades por prioridade</h3><div class="chart-area" id="chart0"></div></article>
+<article class="panel chart-card"><h3>Status de atraso</h3><div class="chart-area" id="chart1"></div></article>
+<article class="panel chart-card"><h3>Atividades por local</h3><div class="chart-area" id="chart2"></div></article>
+<article class="panel chart-card"><h3>Atividades por mês</h3><div class="chart-area" id="chart3"></div></article>
+</section>
+<section class="panel table-card" id="dataSection"><h2 id="tableTitle">Atividades</h2><p class="muted" id="count"></p><div class="table-wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
+<section class="panel table-card" id="ganttSection" hidden><h2>Cronograma de atividades</h2><p class="muted" id="ganttCount"></p><div class="timeline-wrap"><div id="timeline" class="timeline"></div></div></section>
+<details><summary>Critérios e limites dos dados</summary>
+<p>O prazo usa o fim previsto de ATIVIDADES, a previsão de liberação de LIBERADOS ou o fim de GANTT. Datas inválidas ou ausentes ficam sem classificação de prazo. A conclusão em ATIVIDADES usa STATUS igual a REALIZADO ou CONCLUÍDO. Em LIBERADOS, usa STATUS OPERACIONAL igual a LIBERADO.</p>
+<p>Para LIBERADOS e GANTT, o local e a conclusão são associados pelo nome da atividade quando há correspondência única. GANTT também pode informar o local por X. Sem confirmação de conclusão, uma data passada é classificada como atraso. Nomes sem vínculo ficam com local não informado quando a própria aba não fornece local.</p>
+<p>Os gráficos contam somente linhas de ATIVIDADES. Os filtros também se aplicam aos indicadores e às demais abas. O mês é obtido da data de fim ou previsão válida. Datas textuais inválidas são mantidas na tabela de origem.</p>
+</details>
+<footer>Dados processados neste navegador. O carregamento substitui apenas a visualização atual.</footer>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const INITIAL = {"ATIVIDADES":[["ATIVIDADES FERRAMENTARIA","","","","","","","","","",""],["","ORDEM","ATIVIDADE","INICIO","FIM","LOCAL","PRIORIZAÇÃO","N° DA ORDEM","STATUS","Mês","ANO"],["",1,"AGULHAS LINHA 1",46371,46418,"TORNO","ALTO","","No Prazo","janeiro",2027],["",1,"AUSTE DAS CALHAS SPGV",46330,46332,"SOLDA E AJUSTE","ALTO","","REALIZADO","novembro",2026],["",1,"ESTEIRA LINHA 02",46377,46395,"FRESA","ALTO","","Atenção","janeiro",2027],["",2,"MANUTENÇÃO MOLDE 200ml C",46398,46430,"FERRAMENTAL","ALTO","","No Prazo","fevereiro",2027],["",3,"MOLDE 5ML 4CAV","","","","MÉDIA","","No Prazo","janeiro",1900],["",4,"MOLDE 2ML PP","","","","MÉDIA","","No Prazo","janeiro",1900],["",4,"MANUTENÇÃO MOLDE 20ml D",46422,46423,"CNC","ALTO","","No Prazo","fevereiro",2027],["",5,"MANUTENÇÃO MOLDE 10ml C",46567,46568,"CNC","ALTO","","No Prazo","junho",2027],["",6,"PREVENTIVA CARROS DE ENVASE L02",46447,46476,"CNC","MÉDIA","","No Prazo","março",2027],["",7,"MOLDE 2ML PP",46290,46290,"CNC","MÉDIA","","REALIZADO","setembro",2026],["",9,"MOLDE 10 ML B",46372,46387,"CNC","MÉDIA","","Atenção","dezembro",2026],["",10,"MOLDE 2 ML C",46752,46752,"CNC","MÉDIA","","No Prazo","dezembro",2027],["",11,"MOLDE 100ML C",46477,46477,"CNC","MÉDIA","","No Prazo","março",2027],["",12,"MOLDE 10 ML F",46538,46538,"CNC","MÉDIA","","No Prazo","maio",2027],["",13,"MOLDE 10 ML N",46568,46568,"CNC","MÉDIA","","No Prazo","junho",2027],["",14,"MOLDE 10 ML G",46599,46599,"CNC","MÉDIA","","No Prazo","julho",2027],["",15,"MOLDE 2 ML A",46630,46630,"CNC","MÉDIA","","No Prazo","agosto",2027],["",16,"MOLDE 5 ML NOVO",46660,46660,"CNC","MÉDIA","","No Prazo","setembro",2027]],"LIBERADOS":[["STATUS DOS MOLDES  PARA PRODUÇÃO","","","","","","","","",""],["","DESCRIÇÃO","1 CAVIDADE","4 CAVIDADES ","5 CAVIDADES ","8 CAVIDADES","TOTAL","STATUS OPERACIONAL","PREVISÃO LIBERAÇÃO","STATUS"],["","MOLDE 02 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 05 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 10 ML","-",2,1,"-",3,"LIBERADO","-","-"],["","MOLDE 10 ML OCT","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 20 ML","-","-",1,"-",1,"LIBERADO","-","-"],["","MOLDE 100 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 200 ML C","-",1,"-","-",1,"PREVISÃO 2027","31/09/2027","-"],["","MOLDE 250 ML ","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 2ML PP",1,"-","-","-",1,"EM MANUTENÇÃO",46290,"Atrasado"],["","REBARBADOR","-","-","-","-",0,"EM MANUTENÇÃO",46326,"Atrasado"],["","MOLDE 10 ML B","-","-",1,"-",1,"PROGRAMADO",46356,"Atrasado"],["","MOLDE 2 ML C","-","-",1,"-",1,"PROGRAMADO",46752,"No Prazo"],["","MOLDE 20ML D","-","-","-",1,1,"PREVISÃO 2027",46423,"No Prazo"],["","MOLDE 100ML C","-","-",1,"-",1,"PREVISÃO 2027",46477,"No Prazo"],["","MOLDE 10 ML C","-","-",1,"-",1,"PREVISÃO 2027",46142,"Atrasado"],["","MOLDE 10 ML F","-",1,"-","-",1,"PREVISÃO 2027",46538,"No Prazo"],["","MOLDE 10 ML N","-",1,"-","-",1,"PREVISÃO 2027","31/06/2027","-"],["","MOLDE 10 ML G","-",1,"-","-",1,"PREVISÃO 2027",46599,"No Prazo"],["","MOLDE 2 ML A","-",1,"-","-",1,"PREVISÃO 2027",46630,"No Prazo"],["","MOLDE 5 ML NOVO","-","-","-","-","","ORDEM DE INVESTIMENTO","CAPEX / NOVO","-"]],"GANTT":[["ATIVIDADE","Torno","Fresadora","CNC","Solda","Data início","Data fim"],["REBARBADOR","","X","","",46273,46337],["AJUSTE DAS CALHAS SPGV","","","","X",46330,46332],["SISTEMAS DE FACA 2ml PP","","","X","",46337,46339],["AGULHAS LINHA 1","X","","","",46371,46386],["PREVENTIVA AGULHAS SOPRO","X","","","",46372,46387],["AGULHAS SPGV","X","","","",46329,46342],["MANUTENÇÃO MOLDE 200ml C","","","X","",46631,46660],["MANUTENÇÃO MOLDE 20ml D","","","X","",46422,46423],["MANUTENÇÃO MOLDE 10ml C","","","X","",46141,46142],["PREVENTIVA CARROS DE ENVASE L02","","","X","",46447,46476],["MOLDE 2ML PP","","","X","",46290,46290],["REBARBADOR","","","X","",46326,46326],["MOLDE 10 ML B","","","X","",46356,46356],["MOLDE 2 ML C","","","X","",46752,46752],["MOLDE 100ML C","","","X","",46477,46477],["MOLDE 10 ML F","","","X","",46538,46538],["MOLDE 10 ML N","","","X","",46568,46568],["MOLDE 10 ML G","","","X","",46599,46599],["MOLDE 2 ML A","","","X","",46630,46630],["MOLDE 5 ML NOVO","","","X","",46660,46660]]};
+const $ = id => document.getElementById(id);
+const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
+const nameKey = v => norm(v).replace(/[^A-Z0-9]/g,'');
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=86400000, epoch=Date.UTC(1899,11,30);
+const iso = d => d ? d.toISOString().slice(0,10) : '';
+function dateOf(v, date1904=false){
+  if(typeof v==='number' && Number.isFinite(v) && v>=1 && v<2958466){
+    const n=Math.floor(v)+(date1904?1462:0);
+    if(n===60)return null;
+    const d=new Date(epoch+(n+(n<60?1:0))*DAY);
+    return Number.isFinite(d.getTime())?d:null;
+  }
+  if(typeof v!=='string')return null;
+  let m=v.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/), y,mo,da;
+  if(m){da=+m[1];mo=+m[2];y=+m[3]}
+  else {m=v.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;y=+m[1];mo=+m[2];da=+m[3]}
+  const d=new Date(Date.UTC(y,mo-1,da));
+  return d.getUTCFullYear()===y&&d.getUTCMonth()===mo-1&&d.getUTCDate()===da?d:null;
+}
+const dateText = v => v ? v.toLocaleDateString('pt-BR',{timeZone:'UTC'}) : '—';
+function today(){const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
+const absent='Não informado';
+const schemas={
+ ATIVIDADES:['ORDEM','ATIVIDADE','INICIO','FIM','LOCAL','PRIORIZAÇÃO','N° DA ORDEM','STATUS','Mês','ANO'],
+ LIBERADOS:['DESCRIÇÃO','1 CAVIDADE','4 CAVIDADES','5 CAVIDADES','8 CAVIDADES','TOTAL','STATUS OPERACIONAL','PREVISÃO LIBERAÇÃO','STATUS']
+};
+const keyNorm = v => norm(v).replace(/[^A-Z0-9]/g,'');
+function parseSheet(rows, sheet){
+ const required=sheet==='GANTT'?['ATIVIDADE','DATA INÍCIO','DATA FIM']:schemas[sheet];
+ const hi=rows.findIndex(r=>required.every(h=>r.some(v=>keyNorm(v)===keyNorm(h))));
+ if(hi<0)throw Error(sheet+' — cabeçalho ausente ou incompleto. Colunas esperadas: '+required.join(', ')+'.');
+ const header=rows[hi].map(v=>String(v??'').trim());
+ const indices=Object.fromEntries(header.map((h,i)=>[keyNorm(h),i]));
+ if(sheet==='GANTT'){
+   const start=indices[keyNorm('DATA INÍCIO')], end=indices[keyNorm('DATA FIM')];
+   if(start<2||end<start||indices.ATIVIDADE!==0)throw Error('GANTT — a coluna ATIVIDADE deve iniciar a tabela, seguida dos locais e das datas.');
+   const locs=header.slice(1,start);
+   return rows.slice(hi+1).filter(r=>String(r[0]??'').trim() && (dateOf(r[start])||dateOf(r[end])||r.slice(1,start).some(v=>norm(v)==='X')||typeof r[start]==='number'||typeof r[end]==='number')).map(r=>({name:r[0],start:r[start],end:r[end],locations:locs.filter((_,i)=>norm(r[i+1])==='X')}));
+ }
+ return rows.slice(hi+1).filter(r=>String(r[indices[keyNorm(sheet==='ATIVIDADES'?'ATIVIDADE':'DESCRIÇÃO')]]??'').trim()).map(r=>Object.fromEntries(required.map(h=>[h,r[indices[keyNorm(h)]]??''])));
+}
+function parseBook(raw, date1904=false){
+ const data={};
+ for(const s of ['ATIVIDADES','LIBERADOS','GANTT']){
+   if(!raw[s])throw Error('Aba obrigatória ausente: '+s+'.');
+   data[s]=parseSheet(raw[s],s);
+ }
+ data.date1904=date1904;return data;
+}
+function normalizeData(data){
+ const dt=v=>dateOf(v,data.date1904);
+ // O prazo vence apenas após o dia previsto. Uma conclusão registrada prevalece
+ // sobre a data. Sem data válida, não há classificação de atraso.
+ const classify=(end,complete)=>complete?'Concluída':!end?'Sem data válida':end<today()?'Em atraso':'No prazo';
+ const acts=data.ATIVIDADES.map(r=>{
+   const end=dt(r.FIM),complete=['REALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(r.STATUS));
+   return {raw:r,name:r.ATIVIDADE,local:String(r.LOCAL??'').trim()||absent,priority:String(r.PRIORIZAÇÃO??'').trim()||absent,start:dt(r.INICIO),end,complete};
+ }).map(r=>({...r,status:classify(r.end,r.complete),month:r.end?iso(r.end).slice(0,7):absent}));
+ const localNames=new Map(acts.filter(a=>a.local!==absent).map(a=>[norm(a.local),a.local]));
+ const canonicalLocal=v=>localNames.get(norm(v))||String(v).trim();
+ const index=new Map();
+ for(const a of acts){const k=nameKey(a.name);index.set(k,index.has(k)?null:a)}
+ const linked=n=>index.get(nameKey(n));
+ const molds=data.LIBERADOS.map(r=>{
+   const end=dt(r['PREVISÃO LIBERAÇÃO']), a=linked(r['DESCRIÇÃO']);
+   const complete=norm(r['STATUS OPERACIONAL'])==='LIBERADO';
+   return {raw:r,name:r['DESCRIÇÃO'],local:a?.local||absent,end,status:classify(end,complete),month:end?iso(end).slice(0,7):absent};
+ });
+ const gantt=data.GANTT.map(r=>{
+   const a=linked(r.name),end=dt(r.end),start=dt(r.start);
+   const locations=r.locations.map(canonicalLocal);
+   return {raw:r,name:r.name,local:locations.join(' / ')||a?.local||absent,locations,start,end,status:classify(end,a?.complete===true),month:end?iso(end).slice(0,7):absent};
+ });
+ return {ATIVIDADES:acts,LIBERADOS:molds,GANTT:gantt};
+}
+let data=normalizeData(parseBook(INITIAL)), tab='ATIVIDADES', charts=[];
+const controls=['local','status','month'];
+function options(){
+ const all=Object.values(data).flat();
+ const vals=[new Set(),new Set(),new Set()];
+ for(const r of all){vals[0].add(r.local);if(r.locations?.length>1)r.locations.forEach(l=>vals[0].add(l));vals[1].add(r.status);vals[2].add(r.month)}
+ controls.forEach((id,i)=>{
+   const sel=$(id), prev=sel.value, list=[...vals[i]].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+   sel.replaceChildren(new Option('Todos',''),...list.map(v=>new Option(i===2&&v!==absent?monthLabel(v):v,v)));
+   if(list.includes(prev))sel.value=prev;
+   const group=$('buttons-'+id);group.replaceChildren();
+   for(const opt of sel.options){const b=document.createElement('button');b.type='button';b.textContent=opt.text;b.dataset.value=opt.value;b.setAttribute('aria-pressed',String(sel.value===opt.value));b.addEventListener('click',()=>{sel.value=opt.value;render()});group.append(b)}
+ });
+}
+function monthLabel(v){const [y,m]=v.split('-');return m&&y?new Date(Date.UTC(+y,+m-1,1)).toLocaleDateString('pt-BR',{month:'short',year:'numeric',timeZone:'UTC'}):v}
+function filtered(rows){return rows.filter(r=>(!$('local').value||r.local===$('local').value||r.locations?.includes($('local').value))&&(!$('status').value||r.status===$('status').value)&&(!$('month').value||r.month===$('month').value))}
+function group(rows,key){const m=new Map();for(const r of rows){const k=r[key];m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>key==='month'?a[0].localeCompare(b[0]):b[1]-a[1])}
+function drawCharts(acts){
+ charts.forEach(c=>c.destroy());charts=[];
+ ['priority','status','local','month'].forEach((key,i)=>{
+   const host=$('chart'+i);host.replaceChildren();
+   const pairs=group(acts,key), labels=pairs.map(([k])=>key==='month'&&k!==absent?monthLabel(k):k),values=pairs.map(p=>p[1]);
+   if(!pairs.length){host.textContent='Nenhuma atividade para os filtros.';return}
+   if(window.Chart){
+     const canvas=document.createElement('canvas');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',host.previousElementSibling.textContent);host.append(canvas);
+     const chart=new Chart(canvas,{type:'bar',data:{labels,datasets:[{label:'Atividades',data:values,backgroundColor:values.map((_,j)=>['#236b94','#397f9f','#4a8795','#526c89','#668da8','#477b80'][j%6]),borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:i===2?'y':'x',animation:false,plugins:{legend:{display:false}},scales:{[i===2?'x':'y']:{beginAtZero:true,ticks:{precision:0}}},onClick:(_,els)=>{if(!els.length||i===0)return;const id=['','status','local','month'][i],v=pairs[els[0].index][0];$(id).value=$(id).value===v?'':v;render()}}});
+     charts.push(chart);
+   }else{
+     const list=document.createElement('div');list.className='fallback';
+     pairs.forEach(([k,v],j)=>{const row=document.createElement('div');row.className='bar-row';row.innerHTML='<span>'+esc(labels[j])+'</span><div class="track"><div class="fill" style="width:'+(v/Math.max(...values)*100)+'%"></div></div><b>'+v+'</b>';list.append(row)});host.append(list);
+   }
+ });
+}
+function badge(s){return '<span class="badge '+(s==='Em atraso'?'late':s==='Concluída'?'done':'')+'">'+esc(s)+'</span>'}
+function display(v){return v===null||v===undefined||v===''?'—':String(v)}
+function sourceDate(v,parsed){return parsed?dateText(parsed):display(v)}
+function renderTable(rows){
+ const isAct=tab==='ATIVIDADES';
+ const headers=isAct?['Ordem','Atividade','Início','Fim','Local','Priorização','N° da ordem','Status da fonte','Mês da fonte','Ano da fonte','Prazo calculado']:['Descrição','1 cavidade','4 cavidades','5 cavidades','8 cavidades','Total','Status operacional','Previsão de liberação','Status da fonte','Local associado','Prazo calculado'];
+ $('tableTitle').textContent=isAct?'Tabela de atividades':'Status dos moldes para produção';
+ $('count').textContent=rows.length+' registro(s) exibido(s). — indica campo vazio.';
+ $('head').innerHTML='<tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr>';
+ $('body').innerHTML=rows.map(r=>{
+   const x=r.raw;
+   const cells=isAct?[x.ORDEM,r.name,sourceDate(x.INICIO,r.start),sourceDate(x.FIM,r.end),x.LOCAL,x.PRIORIZAÇÃO,x['N° DA ORDEM'],x.STATUS,x.Mês,x.ANO]:[r.name,x['1 CAVIDADE'],x['4 CAVIDADES'],x['5 CAVIDADES'],x['8 CAVIDADES'],x.TOTAL,x['STATUS OPERACIONAL'],sourceDate(x['PREVISÃO LIBERAÇÃO'],r.end),x.STATUS,r.local];
+   return '<tr>'+cells.map(c=>'<td>'+esc(display(c))+'</td>').join('')+'<td>'+badge(r.status)+'</td></tr>';
+ }).join('')||'<tr><td colspan="'+headers.length+'">Nenhum registro para os filtros.</td></tr>';
+}
+function drawGantt(rows){
+ $('ganttCount').textContent=rows.length+' registro(s). As barras representam o intervalo previsto inclusive.';
+ const valid=rows.filter(r=>r.start&&r.end&&r.end>=r.start);
+ if(!valid.length){$('timeline').innerHTML='<p style="padding:16px">Sem intervalos válidos para exibir.</p>';return}
+ const min=Math.min(...valid.map(r=>+r.start)),max=Math.max(...valid.map(r=>+r.end));
+ const days=Math.round((max-min)/DAY)+1, step=Math.min(14,12000/days),width=days*step;
+ let months='',cursor=new Date(min);
+ while(+cursor<=max){
+   const next=new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+1,1));
+   const left=(+cursor-min)/DAY*step,w=(Math.min(+next,max+DAY)-cursor)/DAY*step;
+   months+='<div class="month" style="left:'+left+'px;width:'+w+'px" title="'+esc(monthLabel(iso(cursor).slice(0,7)))+'">'+esc(monthLabel(iso(cursor).slice(0,7)))+'</div>';cursor=next;
+ }
+ const t=(+today()-min)/DAY*step,marker=t>=0&&t<width?'<i class="today" style="left:'+t+'px" title="Hoje"></i>':'';
+ const lane=(content)=>'<div class="tl-lane" style="width:'+width+'px;--step:'+(step*7)+'px">'+content+'</div>';
+ $('timeline').innerHTML='<div class="tl-row tl-head"><div class="tl-label">Atividade / local</div>'+lane(months)+'</div>'+rows.map(r=>{
+   const ok=r.start&&r.end&&r.end>=r.start;
+   const bar=ok?'<div class="bar" style="left:'+((r.start-min)/DAY*step)+'px;width:'+(((r.end-r.start)/DAY+1)*step)+'px;background:'+(r.status==='Em atraso'?'#a52b48':r.status==='Concluída'?'#17644c':'#236b94')+'" title="'+esc(dateText(r.start)+' a '+dateText(r.end)+' · '+r.status)+'"></div>':'<span style="padding:8px;display:block">Intervalo inválido ou ausente</span>';
+   return '<div class="tl-row"><div class="tl-label"><b>'+esc(r.name)+'</b><br><small>'+esc(r.local)+'</small></div>'+lane(bar+marker)+'</div>';
+ }).join('');
+}
+function render(){
+ controls.forEach(id=>{for(const b of $('buttons-'+id).children)b.setAttribute('aria-pressed',String(b.dataset.value===$(id).value))});
+ const acts=filtered(data.ATIVIDADES),molds=filtered(data.LIBERADOS);
+ $('total').textContent=acts.length;
+ $('maintenance').textContent=molds.filter(r=>norm(r.raw['STATUS OPERACIONAL'])==='EM MANUTENCAO').reduce((n,r)=>n+(Number(r.raw.TOTAL)||0),0);
+ $('overdue').textContent=acts.filter(r=>r.status==='Em atraso').length;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+ $('chartSection').hidden=tab==='GANTT';$('dataSection').hidden=tab==='GANTT';$('ganttSection').hidden=tab!=='GANTT';
+ if(tab!=='GANTT'){drawCharts(acts);renderTable(tab==='ATIVIDADES'?acts:molds)}
+ else drawGantt(filtered(data.GANTT));
+}
+controls.forEach(id=>$(id).addEventListener('change',render));
+$('clear').addEventListener('click',()=>{controls.forEach(id=>$(id).value='');render()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ $('error').hidden=true;
+ try{
+   if(!window.XLSX)throw Error('SheetJS indisponível. Verifique a conexão com a internet e recarregue a página.');
+   if(!/\.(xlsx|xls)$/i.test(f.name))throw Error('Selecione um arquivo .xlsx ou .xls.');
+   const book=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});
+   const raw={};
+   for(const s of ['ATIVIDADES','LIBERADOS','GANTT']){
+     if(!book.Sheets[s])throw Error('Aba obrigatória ausente: '+s+'.');
+     raw[s]=XLSX.utils.sheet_to_json(book.Sheets[s],{header:1,defval:'',raw:true});
+   }
+   const next=normalizeData(parseBook(raw,!!book.Workbook?.WBProps?.date1904));
+   data=next;
+   controls.forEach(id=>$(id).value='');options();render();
+ }catch(err){$('error').textContent='Não foi possível carregar a planilha. '+err.message;$('error').hidden=false}
+ finally{e.target.value=''}
+});
+function setFiltersOpen(open){
+ document.body.classList.toggle('filter-open',open);
+ $('openFilters').setAttribute('aria-expanded',String(open));
+ if(open)$('closeFilters').focus();else $('openFilters').focus();
+}
+$('openFilters').addEventListener('click',()=>setFiltersOpen(true));
+$('closeFilters').addEventListener('click',()=>setFiltersOpen(false));
+$('backdrop').addEventListener('click',()=>setFiltersOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('filter-open'))setFiltersOpen(false)});
+options();render();
+</script>
+</body>
+</html>

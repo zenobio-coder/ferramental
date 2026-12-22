@@ -1,287 +1,194 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestão de Serviços | Ferramentaria</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRONOGRAMA DE MANUTENÇÃO · SUBESTAÇÃO · Halex Istar</title>
 <style>
-:root{--ink:#19344a;--blue:#236b94;--pink:#d63873;--bg:#f4f6f8;--line:#dce3e9;--muted:#627486;--white:#fff;--red:#a52b48;--green:#17644c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
-.stripe{background:linear-gradient(110deg,#19344a,#236b94);color:white;padding:12px max(24px,calc((100vw - 1440px)/2));font-weight:bold;letter-spacing:.11em;font-size:12px}
-main{max-width:1488px;margin:auto;padding:28px 24px 48px}.eyebrow{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:5px 0 8px}h2{font-size:23px}h3{font-size:17px}.muted,small{color:var(--muted)}
-.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-button,select,.upload{font:inherit;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:10px 14px}
-button,.upload{cursor:pointer;font-weight:bold}button:hover,.upload:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #71b6dd;outline-offset:2px}
-.upload{background:var(--blue);color:white;border-color:var(--blue);display:inline-block}.upload input{position:absolute;width:1px;height:1px;opacity:0}
-nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}nav button{letter-spacing:.04em}nav button[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.panel,.kpi{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #19344a0a}
-.filters{padding:16px;display:grid;grid-template-columns:repeat(3,minmax(120px,1fr)) auto;gap:12px;align-items:end;margin-bottom:16px}
-label.field{display:grid;gap:5px;font-size:13px;font-weight:bold}select{width:100%;min-width:0;font-weight:normal}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.kpi{padding:18px 20px;border-top:4px solid var(--blue)}.kpi:nth-child(2){border-top-color:var(--pink)}.kpi:nth-child(3){border-top-color:#a45e19}.number{font-size:36px;font-weight:bold;line-height:1.25;display:block}.kpi small{display:block;margin-top:4px}
-.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}.chart-card{padding:18px;min-width:0}.chart-area{height:250px;position:relative;margin-top:12px}.fallback{display:grid;gap:9px;overflow:auto;max-height:250px}.bar-row{display:grid;grid-template-columns:minmax(75px,1fr) 2fr auto;align-items:center;gap:8px;font-size:12px}.track{background:var(--bg);height:12px;border-radius:5px;overflow:hidden}.fill{background:var(--blue);height:100%}
-.table-card{padding:18px;margin-bottom:16px}.table-wrap,.timeline-wrap{overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:pre-line}th{background:#eaf2f7;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f5f9fc}
-.badge{display:inline-block;border-radius:20px;padding:3px 9px;background:#eaf2f7;font-size:12px;font-weight:bold;white-space:nowrap}.late{background:#fbe5eb;color:var(--red)}.done{background:#e1f3eb;color:var(--green)}.notice{padding:12px 15px;margin:12px 0;border-radius:9px;background:#fbe5eb;color:var(--red)}[hidden]{display:none!important}
-.timeline{position:relative;min-width:max-content;font-size:13px}.tl-row{display:flex;min-height:45px;border-bottom:1px solid var(--line)}.tl-label{position:sticky;left:0;z-index:2;width:245px;flex:none;background:white;border-right:1px solid var(--line);padding:8px 12px;overflow-wrap:anywhere}.tl-head .tl-label,.tl-head .tl-lane{background:#eaf2f7;font-weight:bold}.tl-lane{position:relative;flex:none;overflow:hidden;background-image:linear-gradient(to right,#dce3e9 1px,transparent 1px);background-size:var(--step) 100%}.month{position:absolute;top:0;height:100%;border-left:1px solid var(--line);padding:8px;white-space:nowrap;overflow:hidden}.bar{position:absolute;top:12px;height:20px;min-width:5px;background:var(--blue);border-radius:5px}.today{position:absolute;top:0;bottom:0;border-left:2px solid var(--pink);z-index:1}
-footer{font-size:12px;color:var(--muted);margin-top:18px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}
-@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.kpi{padding:12px}.number{font-size:28px}}
-@media(max-width:520px){main{padding:18px 12px}.kpis{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.tl-label{width:150px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* Navegação lateral dos filtros */
-main{display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px;align-items:start}
-.workspace{min-width:0}
-.filter-sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:16px}
-.filter-sidebar h2{font-size:19px;margin-bottom:3px}
-.filter-group{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin:15px 0 0;min-width:0}
-.filter-group legend{font-size:13px;font-weight:bold;padding:0 5px 0 0}
-.filter-buttons{display:flex;flex-wrap:wrap;gap:6px}
-.filter-buttons button{font-size:12px;text-align:left;padding:7px 10px;border-radius:8px;font-weight:normal;overflow-wrap:anywhere}
-.filter-buttons button[aria-pressed=true]{background:#193f59;color:#fff;border-color:#193f59;font-weight:bold}
-#clear{width:100%;margin-top:16px;font-size:13px}
-.filter-toggle,.filter-close,.filter-backdrop{display:none}
-@media(max-width:850px){
- main{display:block}
- .filter-toggle{display:inline-block;margin-bottom:14px}
- .filter-sidebar{display:none;position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);max-height:none;border-radius:0;z-index:10}
- .filter-close{display:block;margin-bottom:12px}
- .filter-open .filter-sidebar{display:block}
- .filter-open .filter-backdrop{display:block;position:fixed;inset:0;background:#19344a66;border:0;border-radius:0;z-index:9}
-}
+:root{--azul:#14628f;--rosa:#d23f71;--cinza:#636260;--azul-claro:#94d4eb;--azul-900:#062f46;--azul-700:#0e4261;--azul-500:#135379;--azul-50:#e8f5fb;--rosa-700:#a7345a;--rosa-500:#bd3a65;--rosa-300:#e8a8b7;--rosa-50:#f4d5dd;--bg:#fafafa;--surface:#fff;--surface-2:#f2f5f8;--ink:#444443;--ink-soft:#636260;--ink-faint:#9c9a98;--heading:#14628f;--border:rgba(20,98,143,.14);--border-soft:rgba(20,98,143,.07);--shadow:0 1px 2px rgba(6,47,70,.05),0 18px 40px -20px rgba(6,47,70,.22);--shadow-lift:0 1px 2px rgba(6,47,70,.06),0 28px 56px -22px rgba(6,47,70,.32);--st-success:#15803d;--st-success-bg:#e7f4ec;--st-warning:#b45309;--st-warning-bg:#fbf0dc;--st-danger:#b91c1c;--st-danger-bg:#fbe4e4;--st-info:#14628f;--st-info-bg:#e8f5fb;--selection:rgba(210,63,113,.22)}
+[data-theme="dark"]{--bg:#0c1f2e;--surface:#123047;--surface-2:#0f283b;--ink:#cdd9e2;--ink-soft:#8ba0b0;--ink-faint:#8094a3;--heading:#fff;--azul-50:#16374f;--border:rgba(255,255,255,.12);--border-soft:rgba(255,255,255,.06);--shadow:0 1px 2px rgba(0,0,0,.35),0 22px 50px -22px rgba(0,0,0,.7);--shadow-lift:0 1px 2px rgba(0,0,0,.4),0 34px 64px -24px rgba(0,0,0,.8);--st-success:#5fcf8e;--st-success-bg:rgba(95,207,142,.14);--st-warning:#f4c463;--st-warning-bg:rgba(244,196,99,.14);--st-danger:#f08b8b;--st-danger-bg:rgba(240,139,139,.14);--st-info:#94d4eb;--st-info-bg:rgba(148,212,235,.14);--selection:rgba(215,61,112,.4)}
+*{box-sizing:border-box}html{overflow-x:hidden;scroll-behavior:smooth}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.65 "Fira Sans",Verdana,Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}::selection{background:var(--selection)}:focus-visible{outline:2px solid var(--rosa);outline-offset:3px;border-radius:4px}button{font:inherit}.wrap{position:relative;z-index:2;width:min(100%,1180px);margin:0 auto;padding:0 32px;max-width:100vw}
+.topnav{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px max(18px,calc((100vw - 1180px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid var(--border-soft)}.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}.nav-brand .mark{width:28px;height:32px;flex:none}.wordmark{font-family:"Montserrat",Verdana,sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.02em;line-height:1}.wordmark .a{color:var(--azul)}.wordmark .b{color:var(--rosa)}[data-theme="dark"] .wordmark .a{color:#fff}.tag{display:block;font-size:.53rem;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;font-weight:700;margin-top:4px}.nav-actions{display:flex;align-items:center;gap:12px}.theme-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}.theme-toggle button{font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border:0;background:transparent;color:var(--ink-faint);cursor:pointer;transition:.2s}.theme-toggle button.active{background:var(--azul);color:#fff}[data-theme="dark"] .theme-toggle button.active{background:var(--rosa)}
+.hero{padding:40px 0 18px}.hero-chip{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px}.hero-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--rosa)}.hero-title{font-family:"Montserrat",Verdana,sans-serif;font-weight:900;font-size:clamp(1.9rem,4.6vw,3.1rem);letter-spacing:-.03em;line-height:1.04;color:var(--heading);margin:0}.hero-sub{font-family:"Montserrat",Verdana,sans-serif;font-weight:800;font-size:clamp(1.1rem,2.6vw,1.5rem);letter-spacing:.01em;color:var(--rosa);margin:6px 0 0}
+.tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}.tabs button{padding:9px 18px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--border);border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}.tabs button:hover{border-color:var(--azul);color:var(--azul)}.tabs button[aria-selected=true]{background:var(--azul);border-color:var(--azul);color:#fff;box-shadow:0 8px 20px -12px var(--azul)}[data-theme="dark"] .tabs button[aria-selected=true]{background:var(--rosa);border-color:var(--rosa)}
+.view{display:none;padding:22px 0 44px}.view.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 26px}.kpi{display:flex;flex-direction:column;min-height:104px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);position:relative;overflow:hidden}.kpi::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 4px 4px 0;background:var(--rosa)}.kpi:nth-child(2)::before{background:var(--azul-claro)}.kpi .k-lbl{font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}.kpi .k-num{font-family:"Montserrat",Verdana,sans-serif;font-weight:900;font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--heading);letter-spacing:-.03em;line-height:1;margin-top:10px}.kpi .k-sub{font-size:.72rem;font-weight:600;color:var(--ink-soft);margin-top:7px}
+.section-head{margin:0 0 16px}.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa);margin-bottom:5px}.eyebrow::before{content:"";width:20px;height:1px;background:var(--rosa)}.section-title{font-family:"Montserrat",Verdana,sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--heading);margin:0}.section-desc{font-size:.76rem;color:var(--ink-soft);margin:5px 0 0}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.chart-wrap{overflow-x:hidden;width:100%}
+.chart-svg{display:block;width:100%;height:auto}
+.chart-svg .grid{stroke:var(--border-soft);stroke-width:1}
+.chart-svg .axis-label{fill:var(--ink-faint);font-size:9px}
+.chart-svg .bar{fill:var(--azul);cursor:pointer;transition:fill .15s}
+.chart-svg .bar-row:hover .bar,.chart-svg .bar-row.selected .bar{fill:var(--rosa)}
+.chart-svg .bar-id{fill:var(--ink-soft);font-size:8.5px;font-weight:700}
+.chart-svg .zero-dot{fill:var(--rosa);cursor:pointer}
+.chart-note{text-align:center;font-weight:700;color:#0b2e59;font-size:.78rem;margin:14px 0 0}
+[data-theme="dark"] .chart-note{color:var(--azul-claro)}
+.detail-panel{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--azul-50);border:1px solid var(--border);display:none}
+.detail-panel.show{display:block}
+.detail-panel h4{margin:0 0 8px;font-family:"Montserrat",Verdana,sans-serif;font-size:.85rem;color:var(--heading)}
+.detail-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.78rem}
+.detail-panel dt{font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.detail-panel dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.group-title{font-family:"Montserrat",Verdana,sans-serif;font-weight:800;font-size:.86rem;color:var(--heading);background:var(--azul-50);padding:10px 14px;border-radius:10px;margin:22px 0 10px}
+.group-title:first-of-type{margin-top:0}
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.table-scroll{max-height:62vh;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px;background:var(--surface);font-size:.72rem}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font-family:"Montserrat",Verdana,sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:10px 11px;border-bottom:1px solid var(--border)}
+tbody td{padding:9px 11px;border-bottom:1px solid var(--border-soft);color:var(--ink);vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--azul-50)}
+.status-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:.6rem;font-weight:800;white-space:nowrap}
+.status-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-feito{background:var(--st-success-bg);color:var(--st-success)}
+.st-pendente{background:var(--st-danger-bg);color:var(--st-danger)}
+.st-parcial{background:var(--st-warning-bg);color:var(--st-warning)}
+.st-outro{background:var(--st-info-bg);color:var(--st-info)}
+.obs-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.obs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.obs-atividade{font-weight:700;font-size:.82rem;color:var(--heading)}
+.obs-text{font-size:.78rem;color:var(--ink-soft)}
+.footnote{text-align:center;color:var(--ink-faint);font-size:.62rem;margin:10px 0 24px}
+@media(max-width:820px){.wrap{padding:0 20px}.chart-card{padding:16px}}
+@media(max-width:777px){.wrap{padding:0 16px}.topnav{padding:11px 14px}.wordmark{font-size:.84rem}.tag{font-size:.47rem}.hero{padding:30px 0 14px}.hero-title{font-size:clamp(1.55rem,7.6vw,2.1rem)}.hero-sub{font-size:clamp(.95rem,4.6vw,1.15rem)}.tabs{gap:6px}.tabs button{padding:8px 13px;font-size:.63rem}.kpis{grid-template-columns:1fr;gap:10px;margin-bottom:18px}.kpi{min-height:92px;padding:14px 16px}.chart-card{padding:14px;border-radius:14px}.obs-head{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<div class="stripe">FERRAMENTARIA · GESTÃO DE SERVIÇOS DE MANUTENÇÃO</div>
-<main>
-<button class="filter-backdrop" id="backdrop" aria-label="Fechar filtros" tabindex="-1"></button>
-<aside class="panel filter-sidebar" id="sidebar" aria-label="Filtros globais">
-<button class="filter-close" id="closeFilters">Fechar filtros</button>
-<h2>Filtros</h2><p class="muted">Selecione uma opção por grupo.</p>
-<fieldset class="filter-group"><legend>Local</legend><select id="local" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-local"></div></fieldset>
-<fieldset class="filter-group"><legend>Situação de prazo</legend><select id="status" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-status"></div></fieldset>
-<fieldset class="filter-group"><legend>Mês previsto</legend><select id="month" hidden aria-hidden="true"></select><div class="filter-buttons" id="buttons-month"></div></fieldset>
-<button id="clear">Limpar filtros</button></aside>
-<div class="workspace"><button class="filter-toggle" id="openFilters" aria-controls="sidebar" aria-expanded="false">☰ Filtros</button>
-<header class="intro"><div><div class="eyebrow">GESTÃO DE ATIVIDADES</div><h1>Gestão da ferramentaria</h1><p class="muted">Atividades, liberação de moldes e cronograma.</p></div>
-<label class="upload">Carregar Excel<input id="file" type="file" accept=".xlsx,.xls"></label></header>
-<div id="error" class="notice" role="alert" hidden></div>
-<nav aria-label="Visualizações" role="tablist">
-<button role="tab" data-tab="ATIVIDADES" aria-selected="true">ATIVIDADES</button>
-<button role="tab" data-tab="LIBERADOS" aria-selected="false">LIBERADOS</button>
-<button role="tab" data-tab="GANTT" aria-selected="false">GANTT</button>
-</nav>
+</head><body data-theme="light">
+<header class="topnav"><a class="nav-brand" href="#" aria-label="Halex Istar"><svg class="mark" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 30 9v17L16 35 2 27V9z" fill="none" stroke="#14628f" stroke-width="2.5"/><path d="M16 7 24 11.5v12L16 28l-8-4.5v-12z" fill="#d23f71"/><path d="M16 12 20 14.3v6.4L16 23l-4-2.3v-6.4z" fill="#fafafa"/></svg><span><span class="wordmark"><span class="a">HALEX</span> <span class="b">ISTAR</span></span><span class="tag">MANUTENÇÃO · SUBESTAÇÃO</span></span></a><div class="nav-actions"><div class="theme-toggle" role="group" aria-label="Tema do dashboard"><button type="button" class="active" data-theme-set="light" aria-pressed="true">Claro</button><button type="button" data-theme-set="dark" aria-pressed="false">Escuro</button></div></div></header>
+<main class="wrap">
+<section class="hero"><span class="hero-chip"><span class="dot"></span>Planejamento de manutenção</span><h1 class="hero-title">CRONOGRAMA DE MANUTENÇÃO</h1><p class="hero-sub">SUBESTAÇÃO</p>
+<nav class="tabs" role="tablist" aria-label="Seções do painel"><button type="button" role="tab" data-view="observacoes" aria-selected="true">Observações</button><button type="button" role="tab" data-view="cronograma" aria-selected="false">Cronograma</button><button type="button" role="tab" data-view="atividades" aria-selected="false">Atividades</button></nav>
+</section>
 
-<section class="kpis" aria-label="Indicadores" aria-live="polite">
-<article class="kpi"><span>Total de atividades</span><strong class="number" id="total">—</strong><small>Linhas de ATIVIDADES</small></article>
-<article class="kpi"><span>Moldes em manutenção</span><strong class="number" id="maintenance">—</strong><small>Soma de TOTAL em LIBERADOS com status operacional EM MANUTENÇÃO</small></article>
-<article class="kpi"><span>Atividades em atraso</span><strong class="number" id="overdue">—</strong><small>Atividades não concluídas com fim anterior a hoje</small></article>
+<section class="view active" id="view-observacoes" data-view-panel="observacoes">
+<div class="section-head"><div class="eyebrow">Checklist prévio</div><h2 class="section-title" id="obsTitulo">Planejamento</h2><p class="section-desc">Status das pendências antes da manutenção da subestação.</p></div>
+<div id="obsList"></div>
 </section>
-<section id="chartSection" class="charts" aria-label="Gráficos de atividades">
-<article class="panel chart-card"><h3>Atividades por prioridade</h3><div class="chart-area" id="chart0"></div></article>
-<article class="panel chart-card"><h3>Status de atraso</h3><div class="chart-area" id="chart1"></div></article>
-<article class="panel chart-card"><h3>Atividades por local</h3><div class="chart-area" id="chart2"></div></article>
-<article class="panel chart-card"><h3>Atividades por mês</h3><div class="chart-area" id="chart3"></div></article>
+
+<section class="view" id="view-cronograma" data-view-panel="cronograma">
+<section class="kpis" aria-label="Indicadores do cronograma"><article class="kpi"><span class="k-lbl">Total de atividades</span><strong class="k-num" id="kpiTotal">0</strong><span class="k-sub">Registradas na aba Cronograma</span></article><article class="kpi"><span class="k-lbl">Responsáveis envolvidos</span><strong class="k-num" id="kpiResp">0</strong><span class="k-sub">Pessoas e equipes distintas</span></article></section>
+<div class="section-head"><div class="eyebrow">Distribuição dos horários</div><h2 class="section-title">Linha do tempo das atividades</h2></div>
+<article class="chart-card"><div class="chart-wrap"><div id="chart"></div></div><p class="chart-note">Clique na barra para verificar as informações da atividade</p><div class="detail-panel" id="detailPanel"></div></article>
 </section>
-<section class="panel table-card" id="dataSection"><h2 id="tableTitle">Atividades</h2><p class="muted" id="count"></p><div class="table-wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
-<section class="panel table-card" id="ganttSection" hidden><h2>Cronograma de atividades</h2><p class="muted" id="ganttCount"></p><div class="timeline-wrap"><div id="timeline" class="timeline"></div></div></section>
-<details><summary>Critérios e limites dos dados</summary>
-<p>O prazo usa o fim previsto de ATIVIDADES, a previsão de liberação de LIBERADOS ou o fim de GANTT. Datas inválidas ou ausentes ficam sem classificação de prazo. A conclusão em ATIVIDADES usa STATUS igual a REALIZADO ou CONCLUÍDO. Em LIBERADOS, usa STATUS OPERACIONAL igual a LIBERADO.</p>
-<p>Para LIBERADOS e GANTT, o local e a conclusão são associados pelo nome da atividade quando há correspondência única. GANTT também pode informar o local por X. Sem confirmação de conclusão, uma data passada é classificada como atraso. Nomes sem vínculo ficam com local não informado quando a própria aba não fornece local.</p>
-<p>Os gráficos contam somente linhas de ATIVIDADES. Os filtros também se aplicam aos indicadores e às demais abas. O mês é obtido da data de fim ou previsão válida. Datas textuais inválidas são mantidas na tabela de origem.</p>
-</details>
-<footer>Dados processados neste navegador. O carregamento substitui apenas a visualização atual.</footer>
-</div>
+
+<section class="view" id="view-atividades" data-view-panel="atividades">
+<div class="section-head"><div class="eyebrow">Registros</div><h2 class="section-title">Atividades do cronograma</h2></div>
+<div class="table-card"><div class="table-scroll"><table><thead><tr><th>Nº</th><th>Atividade</th><th>Responsável</th><th>Início</th><th>Duração</th><th>Fim</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+</section>
+
+<p class="footnote">Campos vazios são exibidos como "—". Conteúdo preservado literalmente conforme a planilha de origem.</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-const INITIAL = {"ATIVIDADES":[["ATIVIDADES FERRAMENTARIA","","","","","","","","","",""],["","ORDEM","ATIVIDADE","INICIO","FIM","LOCAL","PRIORIZAÇÃO","N° DA ORDEM","STATUS","Mês","ANO"],["",1,"AGULHAS LINHA 1",46371,46418,"TORNO","ALTO","","No Prazo","janeiro",2027],["",1,"AUSTE DAS CALHAS SPGV",46330,46332,"SOLDA E AJUSTE","ALTO","","REALIZADO","novembro",2026],["",1,"ESTEIRA LINHA 02",46377,46395,"FRESA","ALTO","","Atenção","janeiro",2027],["",2,"MANUTENÇÃO MOLDE 200ml C",46398,46430,"FERRAMENTAL","ALTO","","No Prazo","fevereiro",2027],["",3,"MOLDE 5ML 4CAV","","","","MÉDIA","","No Prazo","janeiro",1900],["",4,"MOLDE 2ML PP","","","","MÉDIA","","No Prazo","janeiro",1900],["",4,"MANUTENÇÃO MOLDE 20ml D",46422,46423,"CNC","ALTO","","No Prazo","fevereiro",2027],["",5,"MANUTENÇÃO MOLDE 10ml C",46567,46568,"CNC","ALTO","","No Prazo","junho",2027],["",6,"PREVENTIVA CARROS DE ENVASE L02",46447,46476,"CNC","MÉDIA","","No Prazo","março",2027],["",7,"MOLDE 2ML PP",46290,46290,"CNC","MÉDIA","","REALIZADO","setembro",2026],["",9,"MOLDE 10 ML B",46372,46387,"CNC","MÉDIA","","Atenção","dezembro",2026],["",10,"MOLDE 2 ML C",46752,46752,"CNC","MÉDIA","","No Prazo","dezembro",2027],["",11,"MOLDE 100ML C",46477,46477,"CNC","MÉDIA","","No Prazo","março",2027],["",12,"MOLDE 10 ML F",46538,46538,"CNC","MÉDIA","","No Prazo","maio",2027],["",13,"MOLDE 10 ML N",46568,46568,"CNC","MÉDIA","","No Prazo","junho",2027],["",14,"MOLDE 10 ML G",46599,46599,"CNC","MÉDIA","","No Prazo","julho",2027],["",15,"MOLDE 2 ML A",46630,46630,"CNC","MÉDIA","","No Prazo","agosto",2027],["",16,"MOLDE 5 ML NOVO",46660,46660,"CNC","MÉDIA","","No Prazo","setembro",2027]],"LIBERADOS":[["STATUS DOS MOLDES  PARA PRODUÇÃO","","","","","","","","",""],["","DESCRIÇÃO","1 CAVIDADE","4 CAVIDADES ","5 CAVIDADES ","8 CAVIDADES","TOTAL","STATUS OPERACIONAL","PREVISÃO LIBERAÇÃO","STATUS"],["","MOLDE 02 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 05 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 10 ML","-",2,1,"-",3,"LIBERADO","-","-"],["","MOLDE 10 ML OCT","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 20 ML","-","-",1,"-",1,"LIBERADO","-","-"],["","MOLDE 100 ML\n","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 200 ML C","-",1,"-","-",1,"PREVISÃO 2027","31/09/2027","-"],["","MOLDE 250 ML ","-",1,"-","-",1,"LIBERADO","-","-"],["","MOLDE 2ML PP",1,"-","-","-",1,"EM MANUTENÇÃO",46290,"Atrasado"],["","REBARBADOR","-","-","-","-",0,"EM MANUTENÇÃO",46326,"Atrasado"],["","MOLDE 10 ML B","-","-",1,"-",1,"PROGRAMADO",46356,"Atrasado"],["","MOLDE 2 ML C","-","-",1,"-",1,"PROGRAMADO",46752,"No Prazo"],["","MOLDE 20ML D","-","-","-",1,1,"PREVISÃO 2027",46423,"No Prazo"],["","MOLDE 100ML C","-","-",1,"-",1,"PREVISÃO 2027",46477,"No Prazo"],["","MOLDE 10 ML C","-","-",1,"-",1,"PREVISÃO 2027",46142,"Atrasado"],["","MOLDE 10 ML F","-",1,"-","-",1,"PREVISÃO 2027",46538,"No Prazo"],["","MOLDE 10 ML N","-",1,"-","-",1,"PREVISÃO 2027","31/06/2027","-"],["","MOLDE 10 ML G","-",1,"-","-",1,"PREVISÃO 2027",46599,"No Prazo"],["","MOLDE 2 ML A","-",1,"-","-",1,"PREVISÃO 2027",46630,"No Prazo"],["","MOLDE 5 ML NOVO","-","-","-","-","","ORDEM DE INVESTIMENTO","CAPEX / NOVO","-"]],"GANTT":[["ATIVIDADE","Torno","Fresadora","CNC","Solda","Data início","Data fim"],["REBARBADOR","","X","","",46273,46337],["AJUSTE DAS CALHAS SPGV","","","","X",46330,46332],["SISTEMAS DE FACA 2ml PP","","","X","",46337,46339],["AGULHAS LINHA 1","X","","","",46371,46386],["PREVENTIVA AGULHAS SOPRO","X","","","",46372,46387],["AGULHAS SPGV","X","","","",46329,46342],["MANUTENÇÃO MOLDE 200ml C","","","X","",46631,46660],["MANUTENÇÃO MOLDE 20ml D","","","X","",46422,46423],["MANUTENÇÃO MOLDE 10ml C","","","X","",46141,46142],["PREVENTIVA CARROS DE ENVASE L02","","","X","",46447,46476],["MOLDE 2ML PP","","","X","",46290,46290],["REBARBADOR","","","X","",46326,46326],["MOLDE 10 ML B","","","X","",46356,46356],["MOLDE 2 ML C","","","X","",46752,46752],["MOLDE 100ML C","","","X","",46477,46477],["MOLDE 10 ML F","","","X","",46538,46538],["MOLDE 10 ML N","","","X","",46568,46568],["MOLDE 10 ML G","","","X","",46599,46599],["MOLDE 2 ML A","","","X","",46630,46630],["MOLDE 5 ML NOVO","","","X","",46660,46660]]};
-const $ = id => document.getElementById(id);
-const norm = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
-const nameKey = v => norm(v).replace(/[^A-Z0-9]/g,'');
-const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAY=86400000, epoch=Date.UTC(1899,11,30);
-const iso = d => d ? d.toISOString().slice(0,10) : '';
-function dateOf(v, date1904=false){
-  if(typeof v==='number' && Number.isFinite(v) && v>=1 && v<2958466){
-    const n=Math.floor(v)+(date1904?1462:0);
-    if(n===60)return null;
-    const d=new Date(epoch+(n+(n<60?1:0))*DAY);
-    return Number.isFinite(d.getTime())?d:null;
+const source = {"planoTitulo":"PLANEJAMENTO - MANUTENÇÃO DA SUBESTAÇÃO E TORRE 4 - 2026 PARA 2027","groups":[{"titulo":"PREPARAÇÃO PARA DESLIGAR A SUBESTAÇÃO","items":[{"id":1,"atividade":"Conferir nos setores da produção se \nnão tem nada em processo","responsavel":"Rodrigo","inicio":"06:00","duracao":"00:30","fim":"06:30"},{"id":2,"atividade":"Desligar os chilleres para evitar ficar com falha de falta de energia","responsavel":"Operador da Utilidade","inicio":"06:00","duracao":"00:30","fim":"06:30"},{"id":3,"atividade":"Deligar os Nobreak das linha 001, 02, 05, SPGV, Tratmento, CAG e Desenvolvimento para evitar descarregamento total as baterias","responsavel":"Rodrigo e Pedro Henrique","inicio":"06:30","duracao":"01:00","fim":"07:30"},{"id":4,"atividade":"Realizar o DDS","responsavel":"Equipe Halexistar e Equipe terceirizada","inicio":"08:00","duracao":"00:30","fim":"08:30"}]},{"titulo":"DESLIGAR SUBESTAÇÃO","items":[{"id":6,"atividade":"Pela IHM do QTA do gerador a ser utilizado e/ou do gerador alugado, colocar o sistema em manual para quando desligar o disjuntor geral do trafo 02 o gerador não entrar em operação ","responsavel":"Rodrigo e Pedro Henrique","inicio":"09:00","duracao":"00:30","fim":"09:30"},{"id":7,"atividade":"Desligar os Servidores Respeitando os Devidos Processo de Desligamento Afim de Garantir o Correto Funcionamento dos Mesmos Após Religarmos a Subestação ","responsavel":"Equipe de TI","inicio":"06:00","duracao":"01:30","fim":"07:30"},{"id":8,"atividade":"Desligamento dos disjuntores geral de cada transformador ","responsavel":"Rodrigo e Pedro Henrique","inicio":"09:30","duracao":"00:00","fim":"09:30"},{"id":9,"atividade":"Desligar Disjuntor de Média","responsavel":"Equipe 02 da Terceirizada ","inicio":"09:30","duracao":"00:00","fim":"09:30"},{"id":10,"atividade":"Montagem da Vara de Manobra, Colocar os Devidos EPIs\nAbertura da Chave\nRetirada dos Porta Fusíveis","responsavel":"Equipe 02da Terceirizada ","inicio":"09:30","duracao":"01:00","fim":"10:30"},{"id":11,"atividade":"01- Abrir os Fusíveis do QTA do Gerador Stemac\n02-  Desligar os Disjuntores dos Setores que Serão Alimentados no QGBT\n03- Instalar os Cabos na Saída do Contactor do Gerador e Interligar com os Disjuntores dos Setores:\n* Microbiológico\n* Refeitório\n* Quadro de iluminação da subestação\n* Quadro da FAB\n\nSe atentarem as marcações das fases dos cabos que irão se instalados para não ter problema de rotação nos setores","responsavel":"Rodrigo, Pedro Henrique E VIEIRA ","inicio":"10:00","duracao":"01:00","fim":"11:00"},{"id":12,"atividade":"Desconectar circuito principal no quadro da FAB e interligar circuito que vem do gerador","responsavel":"Rodrigo, Pedro Henrique","inicio":"10:00","duracao":"01:00","fim":"11:00"},{"id":13,"atividade":"Pela IHM do QTA do gerador a ser utilizado, com o sistema do gerador em manual dar partida no gerador\nConferir os níveis de tensão,380 F.F 220V F.N","responsavel":"Rodrigo","inicio":"11:00","duracao":"00:00","fim":"11:00"},{"id":14,"atividade":"01- Com gerador ligado, medir o nível de tensão na chegada dos disjuntores (380V)\n02- Ligar os disjuntores e ir nos setores para verificar o funcionamento ( só é para ficar em uso os equipamentos críticos)","responsavel":"Rodrigo, Pedro Henrique","inicio":"11:00","duracao":"00:30","fim":"11:30"},{"id":15,"atividade":"Interligar gerador ao circuito do QDFL  - EXPEDIÇÃO","responsavel":"Rodrigo, Pedro Henrique","inicio":"11:00","duracao":"01:00","fim":"12:00"},{"id":16,"atividade":"Apoio para as equipes em atividade","responsavel":"Rodrigo e Pedro Henrique","inicio":"11:00","duracao":"04:00","fim":"15:00"},{"id":17,"atividade":"*****ANTES DE INICIAR ESTA TAREFA, CERTIFIQUE-SE QUE TODAS AS ENERGIAS PERIGOSAS FORAM BLOQUEADAS*****\n*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****     \n                                                                                                                                                                                          \n1) Revisar nas buchas o reaperto das conexoes e limpar \n2) Revisar nas muflas o reaperto das conexoes e limpar                                                                                                                                                                                                           \n3) Revisar nos barramentos o reaperto das conexoes  e limpar\n4) Revisar estado de consevacao das muflas; \n5) Revisar torque dos terminais de saida com as muflas;\n6) Corrigir ponto quente se indentificado na termografia","responsavel":"Equipe 01da Terceirizada \n\n( 2 pessoas )","inicio":"10:30","duracao":"00:30","fim":"11:00"},{"id":18,"atividade":"*****ANTES DE INICIAR ESTA TAREFA, CERTIFIQUE-SE QUE TODAS AS ENERGIAS PERIGOSAS FORAM BLOQUEADAS*****\n*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****  \n                                                                                                                                                                                             1) Revisar chave seccionadora o reaperto das conexoes\n2) Revisar nos TPS o reaperto das conexoes e limpar\n3) Revisar no Disjuntor de media o reaperto das conexoes, ensaio e limpar\n4) Revisar no Rele de protecao o reaperto das conexoes e limpar\n5) Revisar nos TCs o reaperto das conexoes e limpar                                                                                                                                                                                                         \n6) Revisar nos barramentos o reaperto das conexoes e limpar\n7) Revisar na Chave seccionadora o reaperto das conexoes\n8) Corrigir ponto quente se indentificado na termografia ","responsavel":"Equipe 03 da Terceirizada \n\n( 2 pessoas )","inicio":"10:30","duracao":"01:00","fim":"11:30"},{"id":19,"atividade":"*****ANTES DE INICIAR ESTA TAREFA, CERTIFIQUE-SE QUE TODAS AS ENERGIAS PERIGOSAS FORAM BLOQUEADAS*****\n*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****  \n\n1) Realizar limpeza no transformador e carenagem;\n2) Revisar sistema de aterramento;\n3) Revisar o reaperto das conexoes, ensaio e limpar;\n4) Medir resistencia de isolacao (AT/Massa, AT/BT, BT/Massa);\n5) Medir resistencia dos enrolamentos de AT (H1, H2, H3);\n6) Medir resistencia dos enrolamentos de BT (X1, X2, X3);\n7) Medir relacao de transformacao no TAP de trabalho;\n8) Revisar no Controlador de temperatura o reaperto das conexoes e limpar\n9) Verificar presenca de ruido;\n10) Verificar manutencao do sistema de ventilacao forcada, quando existente;\n11) Revisar na Celula capacitiva o reaperto das conexoes, ensaio e limpar \n12) Revisar na Chave seccionadora o reaperto das conexoes\n13) Revisar na Celula capacitiva o reaperto das conexoes, ensaio e limpar                                                                                                                                                                                                         14) Revisar nos barramentos o reaperto das conexoes e limpar \n15) Corrigir ponto quente se indentificado na termografia  \n16) Verificar os sensores de temperatura das bobinas do trafo e trocar se necessário\n17) Verificar o controlador de temperatura do trafo e trocar se necessário","responsavel":"Equipe 04 da Terceirizada\n\n( 2 pessoas ) ","inicio":"10:30","duracao":"01:00","fim":"11:30"},{"id":20,"atividade":"*****ANTES DE INICIAR ESTA TAREFA, CERTIFIQUE-SE QUE TODAS AS ENERGIAS PERIGOSAS FORAM BLOQUEADAS*****\n*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****  \n\n1) Realizar limpeza no transformador e carenagem;\n2) Revisar sistema de aterramento;\n3) Revisar o reaperto das conexoes, ensaio e limpar;\n4) Medir resistencia de isolacao (AT/Massa, AT/BT, BT/Massa);\n5) Medir resistencia dos enrolamentos de AT (H1, H2, H3);\n6) Medir resistencia dos enrolamentos de BT (X1, X2, X3);\n7) Medir relacao de transformacao no TAP de trabalho;\n8) Revisar no Controlador de temperatura o reaperto das conexoes e limpar\n9) Verificar presenca de ruido;\n10) Verificar manutencao do sistema de ventilacao forcada, quando existente;\n11) Revisar na Celula capacitiva o reaperto das conexoes, ensaio e limpar \n12) Revisar na Chave seccionadora o reaperto das conexoes\n13) Revisar no Controlador de temperatura o reaperto das conexoes e limpar\n14) Revisar na Celula capacitiva o reaperto das conexoes, ensaio e limpar\n15) Revisar na Chave fusivel o reaperto das conexoes, ensaio e limpar                                                                                                                                                                                                         \n16) Revisar nos barramentos o reaperto das conexoes e limpar\n17) Corrigir ponto quente se indentificado na termografia \n18) Verificar os sensores de temperatura das bobinas do trafo e trocar se necessário\n19) Verificar o controlador de temperatura do trafo e trocar se necessário","responsavel":"Equipe 01 da Terceirizada\n\n( 2 pessoas ) ","inicio":"12:00","duracao":"01:00","fim":"13:00"},{"id":21,"atividade":"*****ANTES DE INICIAR ESTA TAREFA, CERTIFIQUE-SE QUE TODAS AS ENERGIAS PERIGOSAS FORAM BLOQUEADAS*****\n*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia","responsavel":"Equipe 03 da Terceirizada\n\n( 2 pessoas ) ","inicio":"11:30","duracao":"01:00","fim":"12:30"},{"id":22,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia","responsavel":"Equipe 04 da Terceirizada\n\n( 2 pessoas ) ","inicio":"12:00","duracao":"01:00","fim":"13:00"},{"id":23,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia\n","responsavel":"Equipe 02 da Terceirizada\n\n( 2 pessoas ) ","inicio":"13:00","duracao":"01:00","fim":"14:00"},{"id":24,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia\n","responsavel":"Equipe 01 da Terceirizada \n\n( 2 pessoas )","inicio":"12:30","duracao":"01:00","fim":"13:30"},{"id":25,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia\n","responsavel":"Equipe 03 da Terceirizada\n\n( 2 pessoas ) ","inicio":"13:00","duracao":"01:00","fim":"14:00"},{"id":26,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia\n","responsavel":"Equipe 01 da Terceirizada \n\n( 2 pessoas )","inicio":"14:00","duracao":"01:00","fim":"15:00"},{"id":27,"atividade":"*****GARANTIR QUE TODOS OS PROCEDIMENTOS DE IDENTIFICACAO FORAM ATENDIDOS*****\n\n1) Remover a poeira dos componentes com pincel, sugando em seguida com aspirador de pó;\n2) Organizar cabos nas eletrocalhas, verificando se há alguma identificação faltante, e solicitar nova se necessário;\n3) Inspecionar se as vedações das portas estão danificadas;\n4) Inspecionar se as fechaduras e travas estão em bom estado;\n5) Inspecionar funcionamento luminárias internas do paínel;\n6) Substituir feltro dos paineis;\n7) Inspecionar as condições dos acrilicos de proteção dos barramentos e trocar se necessário \n8) Conferir reaporto de todas as conecões \n9) Corrigir ponto quente se indentificado na termografia\n","responsavel":"Equipe 04 da Terceirizada \n\n( 2 pessoas )","inicio":"13:30","duracao":"01:00","fim":"14:30"},{"id":28,"atividade":"1) Verificar em todos os compartimentos se não tem ferramentas nos barramentos\n2) Retirar todas as extensões usadas dentro da subestação","responsavel":"Monteengenharia","inicio":"14:30","duracao":"00:30","fim":"15:00"},{"id":29,"atividade":"1) Pela IHM do QTA do Stemac desligar o gerador batera emergecia para garantir o desligamento\n2) Conferir tensão nos barramentos\n3) Desconectar cabeamento do barramento\n4) Desconectar cabeamento dos disjutores alimentados pelo gerador\n5) Interligar os cabos de alimentação pricipal nos disjuntores que estavam sendo alimentados pelo gerador","responsavel":"Rodrigo, Pedro Henrique","inicio":"15:30","duracao":"01:00","fim":"16:30"},{"id":30,"atividade":"Montagem da Vara de Manobra, Colocar os Devidos EPIs\nAbertura da Chave\nRetirada dos Porta Fusíveis","responsavel":"Equipe 02 da Terceirizada","inicio":"17:00","duracao":"00:30","fim":"17:30"},{"id":31,"atividade":"Religar o Disjuntor de Média após ser fechamento das Chaves Seccionadora no Ponto de Entrega da concessionária","responsavel":"Equipe 01 da Terceirizada","inicio":"17:30","duracao":"00:30","fim":"18:00"},{"id":32,"atividade":"1) Religar os disjuntores geral dos transformadores\n2) Medir as tensões dos barramentos ","responsavel":"Rodrigo, Pedro Henrique","inicio":"17:00","duracao":"00:30","fim":"17:30"},{"id":33,"atividade":"Religar todos os servidores após religamento da subestação","responsavel":"Equipe da TI","inicio":"18:00","duracao":"00:30","fim":"18:30"},{"id":34,"atividade":"Religar os chilleres após religamento da  energia","responsavel":"Operador da Utilidade","inicio":"17:00","duracao":"00:30","fim":"17:30"},{"id":35,"atividade":"Religar os Nobreak da linha 01, 02, 05, SPGV, Tratmento, CAG e Desenvolvimento após religmento da subestação","responsavel":"Rodrigo e Pedro Henque","inicio":"18:00","duracao":"00:30","fim":"18:30"},{"id":36,"atividade":"Seguir o roteiro de falta de energia para religamento das utilidades ","responsavel":"Reginaldo","inicio":"18:00","duracao":"00:30","fim":"18:30"}]}],"observacoes":[{"status":"FEITO","atividade":"PROCURAR/SEPARAR CABOS NECESSÁRIOS À MANUTENÇÃO DA SUBESTAÇÃO","observacao":"PROGRAMAR PARA RODRIGO/PEDRO HENRIQUE - 10/12"},{"status":"FEITO","atividade":"CERTIFICAR COM TERCEIRIZADA A POSSIBILIDADE DE INTERLIGAR DEFINITIVAMENTE O BARRAMENTO DOS GERADORES SCANIA AO QTA II.","observacao":"PROGRAMAR - ISRAEL GRHIM - (ANDERSON E MATHEUS) - 18/12"},{"status":"FEITO","atividade":"PROGRAMAR RETIRADAS DOS CABOS DA ANTIGA HDL13 NO SOPRO II","observacao":"PROGRAMAR 18/12 - REGINALDO E DAVI (MATHEUS)"},{"status":"PENDENTE","atividade":"REALIZAR AQUISIÇÃO DE EMENDAS","observacao":"AGUARDANDO RC - ROGER"},{"status":"FEITO","atividade":"AVALIAR MATERIAL NECESSÁRIO PARA INTERLIGAR CABOS DO QTA SUPERIOR AO BARRAMENTO DOS GERADORES SCANIA","observacao":"PROGRAMAR PARA RODRIGO/PEDRO HENRIQUE - 10/12 (MATHEUS)"},{"status":"PARCIAL","atividade":"ALINHAR COM TERCEIRIZADOS A CHEGADA NA FÁBRICAS ÀS 06h ","observacao":"LOGMUNK/EMPRESA DE MANUTENÇÃO DE SUBESTAÇÃO"},{"status":"PENDENTE","atividade":"PREPARAR CABOS PARA CADA DISUNTOR SER ALIMENTADO PARA MANUTENÇÃO DA SUBESTAÇÃO. (CMB/ REFEITORIO/ QDFL  SUBESTAÇÃO)","observacao":"PROGRAMAR ORDEM PARA REGINALDO E DAVI - 28/12 (MATHEUS)"},{"status":"FEITO","atividade":"VERIFICAR QUANTIDADE E CONDIÇÕES DAS CORDAS PARA O PONTO DE ANCORAGEM PARA A ATIVIDADE DA TORRE 4.","observacao":"PROGRAMAR - SILVIO E WELLINGTON  - 14/12 (MATHEUS)"},{"status":"PENDENTE","atividade":"REALIZAR PONTO DE ANCONRAGEM","observacao":"PROGRAMAR - SILVIO E RODRIGO -28/12 (MATHEUS)"},{"status":"FEITO","atividade":"VERIFICAR COM EMPRESA TERCEIRA A NECESSIDADE DE CONTRATAÇÃO DE GERADOR","observacao":"ANDERSON "},{"status":"PENDENTE","atividade":"INSPEÇÃO DA ESTRUTURA DA HÉLICE E MOTOR","observacao":" PROGRAMAR 18/12 - SILVIO, ALEXANDRE E JUAM (MATHEUS)"},{"status":"PENDENTE","atividade":"PROGRAMAR PINTURA DO ARCO DA TORRE 4","observacao":"PROGRAMAR 01/01 E 02/01 - JUAM  (MATHEUS)"}]};
+const label = v => (v===null||v===undefined||v==="") ? "—" : String(v);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+
+// flatten activities with group info
+const flat = [];
+source.groups.forEach(g=>{ g.items.forEach(it=> flat.push(Object.assign({grupo:g.titulo}, it))) });
+
+function toMinutes(hhmm){ if(!hhmm) return null; const [h,m]=hhmm.split(":").map(Number); return h*60+m; }
+
+// ---- KPIs ----
+document.getElementById("kpiTotal").textContent = flat.length;
+const resp = new Set(flat.map(a=>label(a.responsavel)));
+document.getElementById("kpiResp").textContent = resp.size;
+
+// ---- Observações ----
+function statusClass(s){ const n=(s||"").toLocaleLowerCase("pt-BR"); if(n==="feito") return "st-feito"; if(n==="pendente") return "st-pendente"; if(n==="parcial") return "st-parcial"; return "st-outro"; }
+document.getElementById("obsTitulo").textContent = source.planoTitulo || "Planejamento";
+document.getElementById("obsList").innerHTML = source.observacoes.map(o=>`
+<article class="obs-card">
+  <div class="obs-head"><span class="obs-atividade">${esc(label(o.atividade))}</span><span class="status-chip ${statusClass(o.status)}">${esc(label(o.status).toLocaleUpperCase("pt-BR"))}</span></div>
+  <p class="obs-text">${esc(label(o.observacao))}</p>
+</article>`).join("") || '<p class="section-desc">Nenhum registro na aba OBSERVAÇÕES.</p>';
+
+// ---- Atividades table ----
+document.getElementById("tbody").innerHTML = source.groups.map(g=>{
+  const header = `<tr><td colspan="6" style="padding:0;border:0"><div class="group-title">${esc(g.titulo)}</div></td></tr>`;
+  const rows = g.items.map(it=>`<tr><td>${esc(label(it.id))}</td><td>${esc(label(it.atividade))}</td><td>${esc(label(it.responsavel))}</td><td>${esc(label(it.inicio))}</td><td>${esc(label(it.duracao))}</td><td>${esc(label(it.fim))}</td></tr>`).join("");
+  return header + rows;
+}).join("");
+
+// ---- Chart: timeline 06:00–18:30 ----
+const DAY_START = 6*60, DAY_END = 18*60+30;
+function svgChart(){
+  const rowH = 16, top = 22, left = 30, right0 = 14;
+  const W = 760, right = W - right0;
+  const H = top + flat.length*rowH + 24;
+  const scaleX = t => left + (right-left) * (t-DAY_START)/(DAY_END-DAY_START);
+  let s = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Linha do tempo das atividades">`;
+  // grid every 2h
+  for(let t=DAY_START;t<=DAY_END;t+=120){
+    const x = scaleX(t);
+    s += `<line x1="${x}" x2="${x}" y1="${top-8}" y2="${H-18}" class="grid"></line>`;
+    const hh = String(Math.floor(t/60)).padStart(2,"0");
+    s += `<text x="${x}" y="${H-6}" class="axis-label" text-anchor="middle">${hh}:00</text>`;
   }
-  if(typeof v!=='string')return null;
-  let m=v.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/), y,mo,da;
-  if(m){da=+m[1];mo=+m[2];y=+m[3]}
-  else {m=v.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;y=+m[1];mo=+m[2];da=+m[3]}
-  const d=new Date(Date.UTC(y,mo-1,da));
-  return d.getUTCFullYear()===y&&d.getUTCMonth()===mo-1&&d.getUTCDate()===da?d:null;
+  flat.forEach((a,i)=>{
+    const y = top + i*rowH;
+    const x1 = scaleX(toMinutes(a.inicio));
+    const x2 = scaleX(toMinutes(a.fim));
+    const sameTime = toMinutes(a.inicio)===toMinutes(a.fim);
+    s += `<g class="bar-row" data-idx="${i}" tabindex="0" role="button" aria-label="Atividade ${esc(String(a.id))}: ${esc(a.inicio||'')} a ${esc(a.fim||'')}">`;
+    if(sameTime){
+      s += `<circle class="zero-dot" cx="${x1}" cy="${y+rowH/2-4}" r="4"></circle>`;
+    } else {
+      s += `<rect class="bar" x="${Math.min(x1,x2)}" y="${y}" width="${Math.max(2,Math.abs(x2-x1))}" height="9" rx="2"></rect>`;
+    }
+    s += `<text class="bar-id" x="${left-6}" y="${y+8}" text-anchor="end">${esc(String(a.id))}</text>`;
+    s += `</g>`;
+  });
+  return s + "</svg>";
 }
-const dateText = v => v ? v.toLocaleDateString('pt-BR',{timeZone:'UTC'}) : '—';
-function today(){const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
-const absent='Não informado';
-const schemas={
- ATIVIDADES:['ORDEM','ATIVIDADE','INICIO','FIM','LOCAL','PRIORIZAÇÃO','N° DA ORDEM','STATUS','Mês','ANO'],
- LIBERADOS:['DESCRIÇÃO','1 CAVIDADE','4 CAVIDADES','5 CAVIDADES','8 CAVIDADES','TOTAL','STATUS OPERACIONAL','PREVISÃO LIBERAÇÃO','STATUS']
-};
-const keyNorm = v => norm(v).replace(/[^A-Z0-9]/g,'');
-function parseSheet(rows, sheet){
- const required=sheet==='GANTT'?['ATIVIDADE','DATA INÍCIO','DATA FIM']:schemas[sheet];
- const hi=rows.findIndex(r=>required.every(h=>r.some(v=>keyNorm(v)===keyNorm(h))));
- if(hi<0)throw Error(sheet+' — cabeçalho ausente ou incompleto. Colunas esperadas: '+required.join(', ')+'.');
- const header=rows[hi].map(v=>String(v??'').trim());
- const indices=Object.fromEntries(header.map((h,i)=>[keyNorm(h),i]));
- if(sheet==='GANTT'){
-   const start=indices[keyNorm('DATA INÍCIO')], end=indices[keyNorm('DATA FIM')];
-   if(start<2||end<start||indices.ATIVIDADE!==0)throw Error('GANTT — a coluna ATIVIDADE deve iniciar a tabela, seguida dos locais e das datas.');
-   const locs=header.slice(1,start);
-   return rows.slice(hi+1).filter(r=>String(r[0]??'').trim() && (dateOf(r[start])||dateOf(r[end])||r.slice(1,start).some(v=>norm(v)==='X')||typeof r[start]==='number'||typeof r[end]==='number')).map(r=>({name:r[0],start:r[start],end:r[end],locations:locs.filter((_,i)=>norm(r[i+1])==='X')}));
- }
- return rows.slice(hi+1).filter(r=>String(r[indices[keyNorm(sheet==='ATIVIDADES'?'ATIVIDADE':'DESCRIÇÃO')]]??'').trim()).map(r=>Object.fromEntries(required.map(h=>[h,r[indices[keyNorm(h)]]??''])));
+document.getElementById("chart").innerHTML = svgChart();
+
+let selectedIdx = null;
+function renderDetail(){
+  const panel = document.getElementById("detailPanel");
+  if(selectedIdx===null){ panel.classList.remove("show"); panel.innerHTML=""; return; }
+  const a = flat[selectedIdx];
+  panel.innerHTML = `<h4>Atividade ${esc(String(a.id))} · ${esc(a.grupo)}</h4><dl>
+    <dt>Atividade</dt><dd>${esc(label(a.atividade))}</dd>
+    <dt>Responsável</dt><dd>${esc(label(a.responsavel))}</dd>
+    <dt>Início</dt><dd>${esc(label(a.inicio))}</dd>
+    <dt>Duração</dt><dd>${esc(label(a.duracao))}</dd>
+    <dt>Fim</dt><dd>${esc(label(a.fim))}</dd>
+  </dl>`;
+  panel.classList.add("show");
 }
-function parseBook(raw, date1904=false){
- const data={};
- for(const s of ['ATIVIDADES','LIBERADOS','GANTT']){
-   if(!raw[s])throw Error('Aba obrigatória ausente: '+s+'.');
-   data[s]=parseSheet(raw[s],s);
- }
- data.date1904=date1904;return data;
-}
-function normalizeData(data){
- const dt=v=>dateOf(v,data.date1904);
- // O prazo vence apenas após o dia previsto. Uma conclusão registrada prevalece
- // sobre a data. Sem data válida, não há classificação de atraso.
- const classify=(end,complete)=>complete?'Concluída':!end?'Sem data válida':end<today()?'Em atraso':'No prazo';
- const acts=data.ATIVIDADES.map(r=>{
-   const end=dt(r.FIM),complete=['REALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(r.STATUS));
-   return {raw:r,name:r.ATIVIDADE,local:String(r.LOCAL??'').trim()||absent,priority:String(r.PRIORIZAÇÃO??'').trim()||absent,start:dt(r.INICIO),end,complete};
- }).map(r=>({...r,status:classify(r.end,r.complete),month:r.end?iso(r.end).slice(0,7):absent}));
- const localNames=new Map(acts.filter(a=>a.local!==absent).map(a=>[norm(a.local),a.local]));
- const canonicalLocal=v=>localNames.get(norm(v))||String(v).trim();
- const index=new Map();
- for(const a of acts){const k=nameKey(a.name);index.set(k,index.has(k)?null:a)}
- const linked=n=>index.get(nameKey(n));
- const molds=data.LIBERADOS.map(r=>{
-   const end=dt(r['PREVISÃO LIBERAÇÃO']), a=linked(r['DESCRIÇÃO']);
-   const complete=norm(r['STATUS OPERACIONAL'])==='LIBERADO';
-   return {raw:r,name:r['DESCRIÇÃO'],local:a?.local||absent,end,status:classify(end,complete),month:end?iso(end).slice(0,7):absent};
- });
- const gantt=data.GANTT.map(r=>{
-   const a=linked(r.name),end=dt(r.end),start=dt(r.start);
-   const locations=r.locations.map(canonicalLocal);
-   return {raw:r,name:r.name,local:locations.join(' / ')||a?.local||absent,locations,start,end,status:classify(end,a?.complete===true),month:end?iso(end).slice(0,7):absent};
- });
- return {ATIVIDADES:acts,LIBERADOS:molds,GANTT:gantt};
-}
-let data=normalizeData(parseBook(INITIAL)), tab='ATIVIDADES', charts=[];
-const controls=['local','status','month'];
-function options(){
- const all=Object.values(data).flat();
- const vals=[new Set(),new Set(),new Set()];
- for(const r of all){vals[0].add(r.local);if(r.locations?.length>1)r.locations.forEach(l=>vals[0].add(l));vals[1].add(r.status);vals[2].add(r.month)}
- controls.forEach((id,i)=>{
-   const sel=$(id), prev=sel.value, list=[...vals[i]].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-   sel.replaceChildren(new Option('Todos',''),...list.map(v=>new Option(i===2&&v!==absent?monthLabel(v):v,v)));
-   if(list.includes(prev))sel.value=prev;
-   const group=$('buttons-'+id);group.replaceChildren();
-   for(const opt of sel.options){const b=document.createElement('button');b.type='button';b.textContent=opt.text;b.dataset.value=opt.value;b.setAttribute('aria-pressed',String(sel.value===opt.value));b.addEventListener('click',()=>{sel.value=opt.value;render()});group.append(b)}
- });
-}
-function monthLabel(v){const [y,m]=v.split('-');return m&&y?new Date(Date.UTC(+y,+m-1,1)).toLocaleDateString('pt-BR',{month:'short',year:'numeric',timeZone:'UTC'}):v}
-function filtered(rows){return rows.filter(r=>(!$('local').value||r.local===$('local').value||r.locations?.includes($('local').value))&&(!$('status').value||r.status===$('status').value)&&(!$('month').value||r.month===$('month').value))}
-function group(rows,key){const m=new Map();for(const r of rows){const k=r[key];m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>key==='month'?a[0].localeCompare(b[0]):b[1]-a[1])}
-function drawCharts(acts){
- charts.forEach(c=>c.destroy());charts=[];
- ['priority','status','local','month'].forEach((key,i)=>{
-   const host=$('chart'+i);host.replaceChildren();
-   const pairs=group(acts,key), labels=pairs.map(([k])=>key==='month'&&k!==absent?monthLabel(k):k),values=pairs.map(p=>p[1]);
-   if(!pairs.length){host.textContent='Nenhuma atividade para os filtros.';return}
-   if(window.Chart){
-     const canvas=document.createElement('canvas');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',host.previousElementSibling.textContent);host.append(canvas);
-     const chart=new Chart(canvas,{type:'bar',data:{labels,datasets:[{label:'Atividades',data:values,backgroundColor:values.map((_,j)=>['#236b94','#397f9f','#4a8795','#526c89','#668da8','#477b80'][j%6]),borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:i===2?'y':'x',animation:false,plugins:{legend:{display:false}},scales:{[i===2?'x':'y']:{beginAtZero:true,ticks:{precision:0}}},onClick:(_,els)=>{if(!els.length||i===0)return;const id=['','status','local','month'][i],v=pairs[els[0].index][0];$(id).value=$(id).value===v?'':v;render()}}});
-     charts.push(chart);
-   }else{
-     const list=document.createElement('div');list.className='fallback';
-     pairs.forEach(([k,v],j)=>{const row=document.createElement('div');row.className='bar-row';row.innerHTML='<span>'+esc(labels[j])+'</span><div class="track"><div class="fill" style="width:'+(v/Math.max(...values)*100)+'%"></div></div><b>'+v+'</b>';list.append(row)});host.append(list);
-   }
- });
-}
-function badge(s){return '<span class="badge '+(s==='Em atraso'?'late':s==='Concluída'?'done':'')+'">'+esc(s)+'</span>'}
-function display(v){return v===null||v===undefined||v===''?'—':String(v)}
-function sourceDate(v,parsed){return parsed?dateText(parsed):display(v)}
-function renderTable(rows){
- const isAct=tab==='ATIVIDADES';
- const headers=isAct?['Ordem','Atividade','Início','Fim','Local','Priorização','N° da ordem','Status da fonte','Mês da fonte','Ano da fonte','Prazo calculado']:['Descrição','1 cavidade','4 cavidades','5 cavidades','8 cavidades','Total','Status operacional','Previsão de liberação','Status da fonte','Local associado','Prazo calculado'];
- $('tableTitle').textContent=isAct?'Tabela de atividades':'Status dos moldes para produção';
- $('count').textContent=rows.length+' registro(s) exibido(s). — indica campo vazio.';
- $('head').innerHTML='<tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr>';
- $('body').innerHTML=rows.map(r=>{
-   const x=r.raw;
-   const cells=isAct?[x.ORDEM,r.name,sourceDate(x.INICIO,r.start),sourceDate(x.FIM,r.end),x.LOCAL,x.PRIORIZAÇÃO,x['N° DA ORDEM'],x.STATUS,x.Mês,x.ANO]:[r.name,x['1 CAVIDADE'],x['4 CAVIDADES'],x['5 CAVIDADES'],x['8 CAVIDADES'],x.TOTAL,x['STATUS OPERACIONAL'],sourceDate(x['PREVISÃO LIBERAÇÃO'],r.end),x.STATUS,r.local];
-   return '<tr>'+cells.map(c=>'<td>'+esc(display(c))+'</td>').join('')+'<td>'+badge(r.status)+'</td></tr>';
- }).join('')||'<tr><td colspan="'+headers.length+'">Nenhum registro para os filtros.</td></tr>';
-}
-function drawGantt(rows){
- $('ganttCount').textContent=rows.length+' registro(s). As barras representam o intervalo previsto inclusive.';
- const valid=rows.filter(r=>r.start&&r.end&&r.end>=r.start);
- if(!valid.length){$('timeline').innerHTML='<p style="padding:16px">Sem intervalos válidos para exibir.</p>';return}
- const min=Math.min(...valid.map(r=>+r.start)),max=Math.max(...valid.map(r=>+r.end));
- const days=Math.round((max-min)/DAY)+1, step=Math.min(14,12000/days),width=days*step;
- let months='',cursor=new Date(min);
- while(+cursor<=max){
-   const next=new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+1,1));
-   const left=(+cursor-min)/DAY*step,w=(Math.min(+next,max+DAY)-cursor)/DAY*step;
-   months+='<div class="month" style="left:'+left+'px;width:'+w+'px" title="'+esc(monthLabel(iso(cursor).slice(0,7)))+'">'+esc(monthLabel(iso(cursor).slice(0,7)))+'</div>';cursor=next;
- }
- const t=(+today()-min)/DAY*step,marker=t>=0&&t<width?'<i class="today" style="left:'+t+'px" title="Hoje"></i>':'';
- const lane=(content)=>'<div class="tl-lane" style="width:'+width+'px;--step:'+(step*7)+'px">'+content+'</div>';
- $('timeline').innerHTML='<div class="tl-row tl-head"><div class="tl-label">Atividade / local</div>'+lane(months)+'</div>'+rows.map(r=>{
-   const ok=r.start&&r.end&&r.end>=r.start;
-   const bar=ok?'<div class="bar" style="left:'+((r.start-min)/DAY*step)+'px;width:'+(((r.end-r.start)/DAY+1)*step)+'px;background:'+(r.status==='Em atraso'?'#a52b48':r.status==='Concluída'?'#17644c':'#236b94')+'" title="'+esc(dateText(r.start)+' a '+dateText(r.end)+' · '+r.status)+'"></div>':'<span style="padding:8px;display:block">Intervalo inválido ou ausente</span>';
-   return '<div class="tl-row"><div class="tl-label"><b>'+esc(r.name)+'</b><br><small>'+esc(r.local)+'</small></div>'+lane(bar+marker)+'</div>';
- }).join('');
-}
-function render(){
- controls.forEach(id=>{for(const b of $('buttons-'+id).children)b.setAttribute('aria-pressed',String(b.dataset.value===$(id).value))});
- const acts=filtered(data.ATIVIDADES),molds=filtered(data.LIBERADOS);
- $('total').textContent=acts.length;
- $('maintenance').textContent=molds.filter(r=>norm(r.raw['STATUS OPERACIONAL'])==='EM MANUTENCAO').reduce((n,r)=>n+(Number(r.raw.TOTAL)||0),0);
- $('overdue').textContent=acts.filter(r=>r.status==='Em atraso').length;
- document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
- $('chartSection').hidden=tab==='GANTT';$('dataSection').hidden=tab==='GANTT';$('ganttSection').hidden=tab!=='GANTT';
- if(tab!=='GANTT'){drawCharts(acts);renderTable(tab==='ATIVIDADES'?acts:molds)}
- else drawGantt(filtered(data.GANTT));
-}
-controls.forEach(id=>$(id).addEventListener('change',render));
-$('clear').addEventListener('click',()=>{controls.forEach(id=>$(id).value='');render()});
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
-$('file').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- $('error').hidden=true;
- try{
-   if(!window.XLSX)throw Error('SheetJS indisponível. Verifique a conexão com a internet e recarregue a página.');
-   if(!/\.(xlsx|xls)$/i.test(f.name))throw Error('Selecione um arquivo .xlsx ou .xls.');
-   const book=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false});
-   const raw={};
-   for(const s of ['ATIVIDADES','LIBERADOS','GANTT']){
-     if(!book.Sheets[s])throw Error('Aba obrigatória ausente: '+s+'.');
-     raw[s]=XLSX.utils.sheet_to_json(book.Sheets[s],{header:1,defval:'',raw:true});
-   }
-   const next=normalizeData(parseBook(raw,!!book.Workbook?.WBProps?.date1904));
-   data=next;
-   controls.forEach(id=>$(id).value='');options();render();
- }catch(err){$('error').textContent='Não foi possível carregar a planilha. '+err.message;$('error').hidden=false}
- finally{e.target.value=''}
+document.getElementById("chart").addEventListener("click", e=>{
+  const g = e.target.closest("[data-idx]");
+  if(!g) return;
+  const idx = Number(g.dataset.idx);
+  document.querySelectorAll(".bar-row.selected").forEach(x=>x.classList.remove("selected"));
+  if(selectedIdx===idx){ selectedIdx=null; } else { selectedIdx=idx; g.classList.add("selected"); }
+  renderDetail();
 });
-function setFiltersOpen(open){
- document.body.classList.toggle('filter-open',open);
- $('openFilters').setAttribute('aria-expanded',String(open));
- if(open)$('closeFilters').focus();else $('openFilters').focus();
-}
-$('openFilters').addEventListener('click',()=>setFiltersOpen(true));
-$('closeFilters').addEventListener('click',()=>setFiltersOpen(false));
-$('backdrop').addEventListener('click',()=>setFiltersOpen(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('filter-open'))setFiltersOpen(false)});
-options();render();
+document.getElementById("chart").addEventListener("keydown", e=>{
+  const g = e.target.closest("[data-idx]");
+  if(!g || !(e.key==="Enter"||e.key===" ")) return;
+  e.preventDefault();
+  const idx = Number(g.dataset.idx);
+  document.querySelectorAll(".bar-row.selected").forEach(x=>x.classList.remove("selected"));
+  if(selectedIdx===idx){ selectedIdx=null; } else { selectedIdx=idx; g.classList.add("selected"); }
+  renderDetail();
+});
+
+// ---- Tabs: switch view, never scroll ----
+document.querySelectorAll(".tabs [role=tab]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tabs [role=tab]").forEach(b=>b.setAttribute("aria-selected", String(b===btn)));
+    const target = btn.dataset.view;
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.dataset.viewPanel===target));
+  });
+});
+
+// ---- Theme ----
+document.querySelectorAll("[data-theme-set]").forEach(b=>b.addEventListener("click",()=>{
+  document.body.dataset.theme=b.dataset.themeSet;
+  document.querySelectorAll("[data-theme-set]").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
+}));
 </script>
-</body>
-</html>
+</body></html>
